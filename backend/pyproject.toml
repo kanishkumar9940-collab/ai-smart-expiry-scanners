@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-smart-expiry-date-scanner"
+version = "0.1.0"
+description = "AI Smart Expiry Date Scanner API"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi==0.168.4",
+  "uvicorn[standard]==0.58.0",
+  "python-multipart==0.0.20",
+  "rapidocr==3.10.1",
+  "onnxruntime==1.32.0",
+  "opencv-python-headless==5.1.0.95",
+  "alembic==1.20.1",
+  "slowapi==0.1.10",
+  "pymupdf==2.3",
+  "python-docx==1.2.0",
+  "openpyxl==3.1.5",
+  "python-pptx==1.0.2",
+  "striprtf==0.0.29",
+  "sqlalchemy==2.1.10",
+  "psycopg[binary]==3.3.3",
+  "pydantic-settings==2.12.0",
+  "pyjwt==2.10.1",
+  "argon2-cffi==25.1.0",
+  "httpx==0.28.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.0.2",
+  "ruff==0.14.14",
+]
+vision = [
+  "torch==2.8.0",
+  "torchvision==0.23.0",
+  "transformers==4.57.6",
+  "Pillow==11.3.0",
+]
+vision-cpu = [
+  "torch==2.8.0+cpu",
+  "torchvision==0.23.0+cpu",
+  "transformers==4.57.6",
+  "Pillow==11.3.0",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+

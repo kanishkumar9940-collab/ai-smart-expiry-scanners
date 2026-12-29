@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: ai-smart-expiry-date-scanner-api
+    runtime: docker
+    dockerContext: backend
+    dockerfilePath: Dockerfile
+    preDeployCommand: alembic upgrade head
+    healthCheckPath: /api/v1/health/ready
+    disk:
+      name: product-images
+      mountPath: /app/data/product-images
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PRODUCT_DETECTOR_MODE
+        value: ocr_first
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: AUTH_COOKIE_SECURE
+        value: "true"
+      - key: AUTH_COOKIE_SAMESITE
+        value: "none"
+

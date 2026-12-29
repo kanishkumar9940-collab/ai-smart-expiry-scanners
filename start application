@@ -1,0 +1,6 @@
+to start backend run this 
+.\backend\start.ps1
+to start frontend run this
+Set-Location "C:\projects\AI smart expiry data scan\frontend"              
+>> npm install
+>> npm run dev -- --host
